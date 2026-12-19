@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Casero - Panadería Artesanal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (artesanal/serif) & Inter (moderna/legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        wood: {
+                            50: '#fdf8f3',
+                            100: '#f7ead9',
+                            200: '#edd2b0',
+                            300: '#e1b47e',
+                            400: '#d3904c',
+                            500: '#c7752e',
+                            600: '#b35f24',
+                            700: '#8f4720',
+                            800: '#5c2d14',
+                            900: '#3d1d0c',
+                        },
+                        cream: '#faf6f0'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-wood-900 font-sans antialiased selection:bg-wood-300 selection:text-wood-900">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 bg-wood-900/95 backdrop-blur-md text-cream shadow-lg border-b border-wood-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <!-- Inline SVG Croissant Logo inspirando en el cartel de madera -->
+                    <div class="w-11 h-11 bg-wood-100 rounded-xl flex items-center justify-center shadow-inner border-2 border-wood-400 group-hover:scale-105 transition-transform">
+                        <svg class="w-7 h-7 text-wood-800" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.6,8.2c-0.8-1.1-2-1.8-3.3-2.1c-1.2-1-2.7-1.6-4.3-1.6c-1.6,0-3.1,0.6-4.3,1.6C5.4,6.4,4.2,7.1,3.4,8.2 C2,10.1,1.6,12.6,2.4,14.9c0.4,1.2,1.6,2,2.8,2c0.6,0,1.2-0.2,1.7-0.5c1.1-0.7,1.9-1.8,2.2-3.1c0.9,0.3,1.9,0.4,2.9,0.4 c1,0,2-0.1,2.9-0.4c0.3,1.3,1.1,2.4,2.2,3.1c0.5,0.3,1.1,0.5,1.7,0.5c1.3,0,2.4-0.8,2.8-2C22.4,12.6,22,10.1,18.6,8.2z M11,6.5 c1.1,0,2.1,0.4,2.9,1.1c-0.9,1-1.9,1.6-2.9,1.6s-2-0.6-2.9-1.6C8.9,6.9,9.9,6.5,11,6.5z M5.2,14.9c-0.4,0-0.8-0.3-0.9-0.6 c-0.5-1.5-0.3-3.2,0.7-4.5c0.4-0.5,0.9-0.9,1.5-1.2c0.4,1.5,1.2,2.8,2.3,3.8C8.1,13.6,6.8,14.9,5.2,14.9z M19.7,14.3 c-0.1,0.4-0.5,0.6-0.9,0.6c-1.6,0-2.9-1.3-3.6-2.5c1.1-1,1.9-2.3,2.3-3.8c0.6,0.3,1.1,0.7,1.5,1.2C20,11.1,20.2,12.8,19.7,14.3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight block leading-none text-wood-100">Todo Casero</span>
+                        <span class="text-xs uppercase tracking-widest text-wood-300 font-medium">Panadería Artesanal</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-wood-100">
+                    <a href="#inicio" class="hover:text-wood-300 transition-colors">Inicio</a>
+                    <a href="#catalogo" class="hover:text-wood-300 transition-colors">Productos</a>
+                    <a href="#ubicacion" class="hover:text-wood-300 transition-colors">Ubicación y GPS</a>
+                    <a href="#contacto" class="hover:text-wood-300 transition-colors">Consultas</a>
+                </nav>
+
+                <!-- Cart Button -->
+                <button onclick="toggleCart()" class="relative flex items-center space-x-2 bg-wood-500 hover:bg-wood-400 text-white px-4 py-2.5 rounded-full font-semibold shadow-md transition-all active:scale-95">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    <span class="hidden sm:inline text-sm">Mi Pedido</span>
+                    <span id="cart-count" class="bg-wood-900 text-wood-100 text-xs font-bold px-2 py-0.5 rounded-full ml-1">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative bg-wood-900 text-cream overflow-hidden">
+        <!-- Warm wooden gradient background overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-wood-900 via-wood-800 to-amber-950 opacity-95"></div>
+        <!-- Decorative warm glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-wood-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col lg:flex-row items-center gap-12">
+            <div class="flex-1 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 bg-wood-800/80 border border-wood-600/50 text-wood-200 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    Horneando fresco todos los días
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                    El auténtico sabor <br>
+                    <span class="text-wood-300 italic">de lo hecho en casa</span>
+                </h1>
+                <p class="text-wood-100/90 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Panes de masa madre, facturas mantecosas, tartas dulces y especialidades artesanales. Hacé tu pedido online y te lo enviamos a tu ubicación exacta por GPS.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 bg-wood-500 hover:bg-wood-400 text-white font-semibold rounded-full shadow-lg shadow-black/20 transition-all text-center active:scale-95">
+                        <i class="fa-solid fa-bread-slice mr-2"></i>Ver Productos
+                    </a>
+                    <a href="https://wa.me/5493416596909?text=Hola%20Todo%20Casero!%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-full shadow-lg shadow-black/20 transition-all text-center flex items-center justify-center gap-2 active:scale-95">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Wooden Sign Card Visual -->
+            <div class="flex-1 flex justify-center w-full max-w-md">
+                <div class="relative w-full bg-gradient-to-b from-wood-700 to-wood-800 p-2 rounded-3xl shadow-2xl border-4 border-wood-500/60">
+                    <div class="bg-wood-900/90 rounded-2xl p-8 text-center border border-wood-600/40 relative overflow-hidden">
+                        <div class="w-20 h-20 mx-auto bg-wood-100 rounded-full flex items-center justify-center mb-5 shadow-md border-4 border-wood-300">
+                            <i class="fa-solid fa-wheat-awn text-3xl text-wood-700"></i>
+                        </div>
+                        <h2 class="font-serif text-3xl font-bold text-wood-100">Todo Casero</h2>
+                        <p class="text-wood-300 tracking-widest uppercase text-xs font-semibold mt-1 mb-6">Panadería & Pastelería</p>
+                        
+                        <div class="grid grid-cols-2 gap-3 text-left text-xs text-wood-100">
+                            <div class="bg-wood-800/80 p-3 rounded-xl border border-wood-700/50 flex items-center gap-2.5">
+                                <i class="fa-solid fa-truck-fast text-wood-300 text-base"></i>
+                                <span>Envío con GPS</span>
+                            </div>
+                            <div class="bg-wood-800/80 p-3 rounded-xl border border-wood-700/50 flex items-center gap-2.5">
+                                <i class="fa-solid fa-clock text-wood-300 text-base"></i>
+                                <span>7:00 a 20:30 hs</span>
+                            </div>
+                            <div class="bg-wood-800/80 p-3 rounded-xl border border-wood-700/50 flex items-center gap-2.5">
+                                <i class="fa-solid fa-fire-burner text-wood-300 text-base"></i>
+                                <span>Horno de barrio</span>
+                            </div>
+                            <div class="bg-wood-800/80 p-3 rounded-xl border border-wood-700/50 flex items-center gap-2.5">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                                <span>Pedido Rápido</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo Section -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-wood-600 font-semibold text-sm uppercase tracking-wider">Nuestro Mostrador</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wood-900 mt-1">Elegí tus favoritos</h2>
+            <p class="text-wood-700 mt-2 text-sm sm:text-base">Agregá los productos a tu pedido y al finalizar enviamos todo directo a nuestro WhatsApp con tu ubicación GPS.</p>
+        </div>
+
+        <!-- Filtros de categoría -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="category-filters">
+            <button onclick="filterProducts('todos')" data-cat="todos" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-wood-800 text-white shadow-md">
+                Todos
+            </button>
+            <button onclick="filterProducts('panes')" data-cat="panes" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-wood-800 border border-wood-200 hover:bg-wood-100">
+                🥖 Panadería
+            </button>
+            <button onclick="filterProducts('facturas')" data-cat="facturas" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-wood-800 border border-wood-200 hover:bg-wood-100">
+                🥐 Facturas & Medialunas
+            </button>
+            <button onclick="filterProducts('pasteleria')" data-cat="pasteleria" class="cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-wood-800 border border-wood-200 hover:bg-wood-100">
+                🍰 Tortas & Tartas
+            </button>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Renderizado dinámicamente por JS -->
+        </div>
+    </main>
+
+    <!-- Sección de Ubicación y GPS -->
+    <section id="ubicacion" class="bg-wood-100/70 border-y border-wood-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-wood-200 overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-8 sm:p-10 flex flex-col justify-center space-y-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-wood-600 font-semibold text-xs uppercase tracking-wider bg-wood-100 px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-location-dot"></i> Entrega & Retiro
+                        </span>
+                        <h2 class="font-serif text-3xl font-bold text-wood-900 mt-3">Localización GPS para tu entrega</h2>
+                        <p class="text-wood-700 mt-2 text-sm leading-relaxed">
+                            Para que tu pedido llegue calientito y sin vueltas, podés compartir tu ubicación GPS actual con un solo toque. Se adjuntará un enlace de Google Maps a tu pedido por WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-wood-900 text-sm">Nuestro Local</h4>
+                                <p class="text-wood-600 text-sm">Crespo 4777, Rosario, Santa Fe, Argentina</p>
+                                <a href="https://maps.app.goo.gl/EJeXeLZys8zbMKoaA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-600 mt-1 underline underline-offset-2">
+                                    <i class="fa-solid fa-map-location-dot"></i> Abrir ubicación en Google Maps
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-wood-100 text-wood-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-wood-900 text-sm">Horarios de Atención</h4>
+                                <p class="text-wood-600 text-sm">Martes a Viernes  08:00 a 12:30  y de 17:00 a 19:00hs Sabados Domingos y Feriado medio dia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GPS Action Card -->
+                    <div class="bg-cream p-5 rounded-2xl border border-wood-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-wood-900">Tu ubicación de entrega</span>
+                            <span id="gps-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-wood-200 text-wood-700 font-medium">Sin detectar</span>
+                        </div>
+                        <p id="gps-status-text" class="text-xs text-wood-600">
+                            Presioná el botón para detectar tus coordenadas exactas por GPS.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="getGPSLocation()" id="btn-gps-section" class="flex-1 bg-wood-800 hover:bg-wood-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-crosshairs"></i> Detectar mi GPS
+                            </button>
+                            <a id="gps-map-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-all items-center justify-center gap-2">
+                                <i class="fa-solid fa-map-location-dot"></i> Ver Mapa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Map Placeholder / Iframe -->
+                <div class="relative min-h-[320px] bg-wood-200 flex items-center justify-center">
+                    <iframe 
+                        id="location-map-iframe"
+                        title="Mapa de Todo Casero Panadería"
+                        class="w-full h-full border-0 min-h-[320px]" 
+                        loading="lazy" 
+                        allowfullscreen 
+                        referrerpolicy="no-referrer-when-downgrade" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26756.3401433106!2d-60.6512!3d-33.0583!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7a6b2b0a0a0a1%3A0x0!2sAlvear%2C%20Santa%20Fe!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto Directo / Consultas -->
+    <section id="contacto" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="bg-gradient-to-r from-wood-900 to-wood-800 rounded-3xl p-8 sm:p-12 text-center text-cream shadow-xl relative overflow-hidden">
+            <div class="max-w-2xl mx-auto relative z-10 space-y-5">
+                <i class="fa-brands fa-whatsapp text-5xl text-emerald-400"></i>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">¿Tenés una consulta o pedido especial?</h2>
+                <p class="text-wood-200 text-sm sm:text-base">
+                    Hacemos mesas dulces, pedidos por mayor, tortas para cumpleaños y encargos personalizados. Escribinos directamente por WhatsApp.
+                </p>
+                <div class="pt-2">
+                    <a href="https://wa.me/5493416596909?text=Hola%20Todo%20Casero!%20Quisiera%20consultar%20por%20un%20pedido%20especial." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-all active:scale-95 text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        Chatear por WhatsApp ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-wood-900 text-wood-300 border-t border-wood-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+            <div class="text-center md:text-left">
+                <span class="font-serif text-xl font-bold text-wood-100">Todo Casero Panadería</span>
+                <p class="text-wood-400 text-xs mt-1">Horneando con dedicación todos los días.</p>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                <a href="#catalogo" class="hover:text-white transition-colors">Productos</a>
+                <a href="#ubicacion" class="hover:text-white transition-colors">Ubicación</a>
+            </div>
+            <p class="text-xs text-wood-500">© 2026 Todo Casero. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5493416596909?text=Hola%20Todo%20Casero!%20Tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" title="Consultas por WhatsApp" class="fixed bottom-6 right-6 z-30 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-110 active:scale-95">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Drawer del Carrito de Compras -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 bg-wood-900 text-cream flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-basket-shopping text-wood-300 text-xl"></i>
+                <h3 class="font-serif text-xl font-bold">Tu Pedido</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-wood-800 hover:bg-wood-700 flex items-center justify-center text-wood-200 transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Lista de productos en carrito -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- Renderizado por JS -->
+            </div>
+
+            <!-- Formulario de Entrega y GPS -->
+            <div id="checkout-form" class="border-t border-wood-200 pt-5 space-y-4 hidden">
+                <h4 class="font-serif font-bold text-lg text-wood-900">Datos para el envío</h4>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-wood-700 uppercase mb-1">Tu Nombre *</label>
+                    <input type="text" id="customer-name" placeholder="Ej: María Pérez" class="w-full px-3.5 py-2.5 rounded-xl border border-wood-300 focus:outline-none focus:ring-2 focus:ring-wood-500 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-wood-700 uppercase mb-1">Modalidad</label>
+                    <select id="delivery-mode" onchange="toggleDeliveryFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-wood-300 focus:outline-none focus:ring-2 focus:ring-wood-500 text-sm bg-white">
+                        <option value="envio">Envío a domicilio</option>
+                        <option value="retiro">Retiro por el local</option>
+                    </select>
+                </div>
+
+                <div id="address-fields" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-wood-700 uppercase mb-1">Dirección / Referencia</label>
+                        <input type="text" id="customer-address" placeholder="Calle, altura, entre calles..." class="w-full px-3.5 py-2.5 rounded-xl border border-wood-300 focus:outline-none focus:ring-2 focus:ring-wood-500 text-sm">
+                    </div>
+
+                    <!-- GPS Button inside Cart -->
+                    <button type="button" onclick="getGPSLocation()" class="w-full py-2.5 px-4 bg-wood-100 hover:bg-wood-200 text-wood-800 border border-wood-300 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-solid fa-location-crosshairs text-wood-600"></i>
+                        <span id="cart-gps-btn-text">Adjuntar mi ubicación GPS</span>
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-wood-700 uppercase mb-1">Notas adicionales (opcional)</label>
+                    <textarea id="customer-notes" rows="2" placeholder="Ej: Medialunas bien doradas, timbre roto..." class="w-full px-3.5 py-2 rounded-xl border border-wood-300 focus:outline-none focus:ring-2 focus:ring-wood-500 text-sm resize-none"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 bg-cream border-t border-wood-200 space-y-3">
+            <div class="flex items-center justify-between text-wood-900">
+                <span class="font-medium text-sm">Total estimado:</span>
+                <span id="cart-total" class="font-serif text-2xl font-bold">$0</span>
+            </div>
+            <button onclick="sendOrderWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all active:scale-95">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Custom Toast Notification (reemplaza alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-wood-900 text-cream px-5 py-3 rounded-full shadow-2xl border border-wood-600 text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Mensaje</span>
+    </div>
+
+    <script>
+        // Número de WhatsApp de la panadería (con código de país Argentina +54 9)
+        const WHATSAPP_NUMBER = "5493416596909";
+
+        // Catálogo de productos artesanales
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Pan de Campo Artesanal",
+                category: "panes",
+                price: 2800,
+                unit: "pieza 700g",
+                desc: "Fermentación lenta, corteza crujiente y miga tierna ideal para tostadas.",
+                image: "https://placehold.co/500x360/8f4720/fdf8f3?text=Pan+de+Campo"
+            },
+            {
+                id: 2,
+                name: "Baguette Francesa",
+                category: "panes",
+                price: 1600,
+                unit: "unidad",
+                desc: "Horneada a la piedra, bien crocante por fuera y aireada por dentro.",
+                image: "https://placehold.co/500x360/b35f24/fdf8f3?text=Baguette"
+            },
+            {
+                id: 3,
+                name: "Pan Integral con Semillas",
+                category: "panes",
+                price: 3900,
+                unit: "pieza 700g",
+                desc: "Con harina integral, lino, chía, girasol y un toque de miel casera.",
+                image: "https://placehold.co/500x360/5c2d14/fdf8f3?text=Pan+Integral"
+            },
+            {
+                id: 4,
+                name: "Medialunas ",
+                category: "facturas",
+                price: 7200,
+                unit: "docena",
+                desc: "Clásicas, hojaldradas con manteca de primera calidad y almíbar brillante.",
+                image: "https://placehold.co/500x360/c7752e/fdf8f3?text=Medialunas"
+            },
+            {
+                id: 5,
+                name: "Facturas Surtidas",
+                category: "facturas",
+                price: 7200,
+                unit: "docena",
+                desc: "Crema pastelera, dulce de leche, membrillo, vigilantes y sacramentos.",
+                image: "https://placehold.co/500x360/d3904c/3d1d0c?text=Facturas"
+            },
+            {
+                id: 6,
+                name: "Bizcochos de hojaldre",
+                category: "facturas",
+                price: 7200,
+                unit: "docena",
+                desc: " laminado perfecto con aroma irresistible a manteca.",
+                image: "https://placehold.co/500x360/e1b47e/3d1d0c?text=BIZCOCHOS                "
+            },
+            {
+                id: 7,
+                name: "Lemon Pie Casero",
+                category: "pasteleria",
+                price: 15500,
+                unit: "tarta entera",
+                desc: "Base sablée crocante, crema de limón natural y merengue italiano tostado.",
+                image: "https://placehold.co/500x360/edd2b0/3d1d0c?text=Lemon+Pie"
+            },
+            {
+                id: 8,
+                name: "Pasta Frola de Membrillo",
+                category: "pasteleria",
+                price: 4500,
+                unit: "Bandejita entera",
+                desc: "Receta tradicional de la abuela con dulce de membrillo seleccionado.",
+                image: "https://placehold.co/500x360/8f4720/fdf8f3?text=Pasta+Frola"
+            }
+        ];
+
+        // Estado de la aplicación
+        let cart = [];
+        let userGPS = null; // { lat, lng, url }
+        let currentCategory = 'todos';
+
+        // Formato de moneda ARS
+        const formatPrice = (val) => '$' + val.toLocaleString('es-AR');
+
+        // Mostrar notificación Toast (sin usar alert)
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.textContent = message;
+            iconEl.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-amber-400' 
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Renderizar productos en la grilla
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = currentCategory === 'todos' 
+                ? PRODUCTS 
+                : PRODUCTS.filter(p => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-wood-200/80 transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-wood-100">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 right-3 bg-wood-900/85 backdrop-blur-sm text-wood-100 text-xs font-semibold px-3 py-1 rounded-full">
+                            ${product.unit}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-serif text-lg font-bold text-wood-900">${product.name}</h3>
+                        <p class="text-wood-600 text-xs mt-1.5 flex-1 leading-relaxed">${product.desc}</p>
+                        <div class="mt-4 pt-4 border-t border-wood-100 flex items-center justify-between gap-2">
+                            <span class="font-serif text-xl font-bold text-wood-800">${formatPrice(product.price)}</span>
+                            <button onclick="addToCart(${product.id})" class="bg-wood-800 hover:bg-wood-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow transition-all flex items-center gap-1.5 active:scale-95">
+                                <i class="fa-solid fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filtrar por categoría
+        function filterProducts(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-wood-800 text-white shadow-md';
+                } else {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-wood-800 border border-wood-200 hover:bg-wood-100';
+                }
+            });
+            renderProducts();
+        }
+
+        // Agregar producto al carrito
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Agregado: ${product.name}`);
+        }
+
+        // Cambiar cantidad
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        // Actualizar interfaz del carrito
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const countEl = document.getElementById('cart-count');
+            const totalEl = document.getElementById('cart-total');
+            const formEl = document.getElementById('checkout-form');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalItems;
+            totalEl.textContent = formatPrice(totalPrice);
+
+            if (cart.length === 0) {
+                formEl.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-12 text-wood-500">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-30"></i>
+                        <p class="text-sm font-medium">Tu pedido está vacío.</p>
+                        <p class="text-xs mt-1">Agregá panes, facturas o tortas del catálogo.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            formEl.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 bg-cream p-3 rounded-xl border border-wood-200/70">
+                    <div class="min-w-0 flex-1">
+                        <h5 class="font-semibold text-sm text-wood-900 truncate">${item.name}</h5>
+                        <p class="text-xs text-wood-600">${formatPrice(item.price)} c/u</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-wood-300 text-wood-800 flex items-center justify-center hover:bg-wood-100 active:scale-90">
+                            <i class="fa-solid fa-minus text-xs"></i>
+                        </button>
+                        <span class="w-5 text-center text-sm font-bold text-wood-900">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-wood-800 text-white flex items-center justify-center hover:bg-wood-700 active:scale-90">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Abrir/Cerrar drawer del carrito
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Mostrar/Ocultar campos de dirección según retiro o envío
+        function toggleDeliveryFields() {
+            const mode = document.getElementById('delivery-mode').value;
+            const fields = document.getElementById('address-fields');
+            if (mode === 'retiro') {
+                fields.classList.add('hidden');
+            } else {
+                fields.classList.remove('hidden');
+            }
+        }
+
+        // Obtener ubicación GPS del dispositivo
+        function getGPSLocation() {
+            const badge = document.getElementById('gps-badge');
+            const statusText = document.getElementById('gps-status-text');
+            const mapLink = document.getElementById('gps-map-link');
+            const cartBtnText = document.getElementById('cart-gps-btn-text');
+
+            if (!navigator.geolocation) {
+                showToast('Tu navegador no soporta geolocalización GPS.', true);
+                return;
+            }
+
+            badge.textContent = 'Buscando...';
+            badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium';
+            cartBtnText.textContent = 'Detectando GPS...';
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lng = position.coords.longitude.toFixed(6);
+                    const url = `https://www.google.com/maps?q=${lat},${lng}`;
+                    userGPS = { lat, lng, url };
+
+                    badge.textContent = 'Ubicación lista';
+                    badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-medium';
+                    statusText.textContent = `Coordenadas detectadas: ${lat}, ${lng}. Se enviarán con tu pedido.`;
+                    
+                    mapLink.href = url;
+                    mapLink.classList.remove('hidden');
+                    mapLink.classList.add('inline-flex');
+
+                    // Actualizar el mapa embebido para mostrar el punto GPS detectado
+                    const mapIframe = document.getElementById('location-map-iframe');
+                    if (mapIframe) {
+                        mapIframe.src = `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`;
+                    }
+
+                    cartBtnText.textContent = '✓ Ubicación GPS adjuntada';
+                    showToast('Ubicación GPS obtenida con éxito');
+                },
+                (error) => {
+                    badge.textContent = 'Error GPS';
+                    badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 font-medium';
+                    statusText.textContent = 'No se pudo obtener tu ubicación. Podés escribir tu dirección manualmente.';
+                    cartBtnText.textContent = 'Adjuntar mi ubicación GPS';
+                    showToast('Permiso de ubicación denegado o no disponible.', true);
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+
+        // Enviar pedido formateado por WhatsApp
+        function sendOrderWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Agregá al menos un producto antes de pedir.', true);
+                return;
+            }
+
+            const name = document.getElementById('customer-name').value.trim();
+            if (!name) {
+                showToast('Por favor ingresá tu nombre.', true);
+                document.getElementById('customer-name').focus();
+                return;
+            }
+
+            const mode = document.getElementById('delivery-mode').value;
+            const address = document.getElementById('customer-address').value.trim();
+            const notes = document.getElementById('customer-notes').value.trim();
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `🍞 *NUEVO PEDIDO - TODO CASERO* 🥐\n\n`;
+            message += `👤 *Cliente:* ${name}\n`;
+            message += `📦 *Modalidad:* ${mode === 'envio' ? 'Envío a domicilio' : 'Retiro por el local'}\n`;
+
+            if (mode === 'envio') {
+                if (address) message += `🏠 *Dirección:* ${address}\n`;
+                if (userGPS) {
+                    message += `📍 *Ubicación GPS:* ${userGPS.url}\n`;
+                }
+            }
+
+            message += `\n*DETALLE DEL PEDIDO:*\n`;
+            cart.forEach(item => {
+                message += `• ${item.qty}x ${item.name} (${formatPrice(item.price * item.qty)})\n`;
+            });
+
+            message += `\n💰 *Total estimado:* ${formatPrice(total)}\n`;
+            if (notes) {
+                message += `📝 *Notas:* ${notes}\n`;
+            }
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
